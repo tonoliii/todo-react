@@ -7,7 +7,12 @@ const CHIAVE = "todo-tasks"
 function caricaStato() {
   const testo = localStorage.getItem(CHIAVE)
   if (testo === null) return []
-  return JSON.parse(testo)
+  try {
+    const tasks = JSON.parse(testo)
+    return Array.isArray(tasks) ? tasks : []
+  } catch {
+    return []
+  }
 }
 
 function salvaStato(tasks) {
@@ -48,7 +53,6 @@ function App() {
     <main>
       <h1>I miei task</h1>
       <TodoInput onAggiungi={aggiungiTask} />
-      <TodoList tasks={tasks} onToggle={toggleTask} onElimina={eliminaTask} />
       <TodoList tasks={tasks} onToggle={toggleTask} onElimina={eliminaTask} onModifica={modificaTask} />
       <p id="info">Totali: {tasks.length} · Completati: {completati}</p>
     </main>
